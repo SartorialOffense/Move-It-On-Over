@@ -2,9 +2,9 @@
 name = "rds-datapump-tools"
 version = "0.1.0"
 description = "Oracle RDS Data Pump to/from S3 with pretty CLIs"
-requires-python = ">=3.12"
+requires-python = ">=3.9"
 dependencies = [
-  "python-oracledb>=2.0.0",
+  "oracledb>=2.0.0",
   "rich>=13.7.0",
 ]
 
@@ -14,5 +14,8 @@ rdsdp-import = "rdsdp_import:main"
 rdsdp-admin  = "rdsdp_admin:main"
 
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["rdsdp_common", "rdsdp_export", "rdsdp_import", "rdsdp_admin"]
