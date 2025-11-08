@@ -61,7 +61,7 @@ BEGIN
     filetype => DBMS_DATAPUMP.KU$_FILE_TYPE_LOG_FILE, reusefile => 1);
 
   -- scope to source schema, remap to dest
-  DBMS_DATAPUMP.METADATA_FILTER(h1, 'SCHEMA_EXPR', '= ''' || :source_schema || '''');
+  DBMS_DATAPUMP.METADATA_FILTER(h1, 'SCHEMA_EXPR', '= '''' || :source_schema || '''');
   DBMS_DATAPUMP.METADATA_REMAP(h1, 'REMAP_SCHEMA', :source_schema, :dest_schema);
 
 {TABLE_FILTERS}

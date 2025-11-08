@@ -53,7 +53,7 @@ BEGIN
   DBMS_DATAPUMP.SET_PARAMETER(h1, 'COMPRESSION', :compression);
 
   -- scope to schema
-  DBMS_DATAPUMP.METADATA_FILTER(h1, 'SCHEMA_EXPR', '= ''' || :schema || '''');
+  DBMS_DATAPUMP.METADATA_FILTER(h1, 'SCHEMA_EXPR', '= '''' || :schema || '''');
 
 {TABLE_FILTERS}
 
