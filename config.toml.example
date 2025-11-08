@@ -1,0 +1,26 @@
+# RDS Data Pump Tools - Configuration Example
+# Copy this to config.toml and customize for your environment
+# Password should be set via ORACLE_PASSWORD environment variable
+
+[database]
+dsn = "your-host.region.rds.amazonaws.com:1521/ORCLPDB1"
+user = "master"
+# password from ORACLE_PASSWORD env var
+
+[export]
+parallel = 8
+compression = "ALL"  # ALL, DATA_ONLY, METADATA_ONLY, NONE
+dpdir = "DATA_PUMP_DIR"
+bucket = "your-s3-bucket"
+s3_prefix = "exports/"
+
+[import]
+parallel = 8
+dpdir = "DATA_PUMP_DIR"
+disable_constraints = true
+post_rebuild = true
+validate_constraints = false
+gather_stats = true
+
+[logging]
+log_dir = "./logs"
