@@ -1,0 +1,30 @@
+# Export Configuration Example
+# Purpose: Export PROD_SCHEMA excluding audit/temporary tables to S3
+# Usage: rdsdp-export --config config_export_example.toml start --schema PROD_SCHEMA --job-name PROD_EXPORT_20250107
+
+[database]
+dsn = "prod-oracle.us-west-2.rds.amazonaws.com:1521/ORCLPDB1"
+user = "datapump_user"
+# Password from ORACLE_PASSWORD environment variable
+
+[export]
+# Parallelism - adjust based on RDS instance size
+parallel = 8
+
+# Compression options: ALL, DATA_ONLY, METADATA_ONLY, NONE
+compression = "ALL"
+
+# Oracle directory object
+dpdir = "DATA_PUMP_DIR"
+
+# Dump file prefix (will create files like: prod_export01.dmp, prod_export02.dmp, etc.)
+dump_prefix = "prod_export"
+
+# S3 bucket for upload
+bucket = "my-oracle-migrations"
+
+# S3 prefix/folder
+s3_prefix = "exports/production/2025-01/"
+
+[logging]
+log_dir = "./logs"

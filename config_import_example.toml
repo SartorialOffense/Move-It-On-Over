@@ -1,0 +1,43 @@
+# Import Configuration Example
+# Purpose: Import from S3, rename PROD_SCHEMA to DEV_SCHEMA, exclude audit tables
+# Usage: rdsdp-import --config config_import_example.toml start \
+#          --source-schema PROD_SCHEMA \
+#          --dest-schema DEV_SCHEMA \
+#          --job-name DEV_IMPORT_20250107 \
+#          --dump-prefix prod_export
+
+[database]
+dsn = "dev-oracle.us-west-2.rds.amazonaws.com:1521/ORCLPDB1"
+user = "datapump_user"
+# Password from ORACLE_PASSWORD environment variable
+
+[import]
+# Parallelism - adjust based on RDS instance size
+parallel = 8
+
+# Oracle directory object
+dpdir = "DATA_PUMP_DIR"
+
+# Log file name for import job
+log_filename = "dev_import.log"
+
+# Disable constraints during import for speed, then rebuild after
+disable_constraints = true
+
+# After import completes, enable constraints and rebuild indexes
+post_rebuild = true
+
+# Validate constraints after enabling (can be slow, set false for large schemas)
+validate_constraints = false
+
+# Gather optimizer statistics after import
+gather_stats = true
+
+# S3 bucket for download (where export files are stored)
+bucket = "my-oracle-migrations"
+
+# S3 prefix where export files are located
+s3_prefix = "exports/production/2025-01/"
+
+[logging]
+log_dir = "./logs"
